@@ -1,0 +1,14 @@
+#include "Poller.h"
+#include "EpollPoller.h"
+#include "Channel.h"
+
+Poller::Poller(EventLoop* loop) : ownerLoop_(loop) {}
+
+bool Poller::hasChannel(Channel* channel) const {
+    auto it = channels_.find(channel->fd());
+    return it != channels_.end() && it->second == channel;
+}
+
+Poller* Poller::newDefaultPoller(EventLoop* loop) {
+    return new EpollPoller(loop);
+}
